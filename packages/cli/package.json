@@ -56,7 +56,8 @@
       "deploy": { "description": "Deploy project artifacts" },
       "test": { "description": "Run tests" },
       "fe": { "description": "Frontend department commands" },
-      "fe:lib": { "description": "Frontend component library commands" }
+      "fe:lib": { "description": "Frontend component library commands" },
+      "dev": { "description": "Development tools" }
     },
     "hooks": {},
     "scope": "buildmate",
