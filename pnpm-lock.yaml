@@ -22,6 +22,9 @@ importers:
       '@oclif/plugin-plugins':
         specifier: ^5
         version: 5.4.61
+      picocolors:
+        specifier: ^1.1.1
+        version: 1.1.1
     devDependencies:
       '@oclif/test':
         specifier: ^4

@@ -24,7 +24,8 @@
     "@oclif/core": "^4",
     "@oclif/plugin-help": "^6",
     "@oclif/plugin-plugins": "^5",
-    "@buildmate/shared": "workspace:*"
+    "@buildmate/shared": "workspace:*",
+    "picocolors": "^1.1.1"
   },
   "devDependencies": {
     "@oclif/test": "^4",
@@ -36,7 +37,7 @@
   "oclif": {
     "bin": "buildagentcli",
     "dirname": "buildagentcli",
-    "commands": "./dist/commands",
+    "commands": "./dist",
     "topicSeparator": ":",
     "plugins": [
       "@oclif/plugin-help",
