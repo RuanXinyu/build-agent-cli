@@ -25,6 +25,7 @@
     "@oclif/plugin-help": "^6",
     "@oclif/plugin-plugins": "^5",
     "@buildmate/shared": "workspace:*",
+    "@buildmate/commands-core": "workspace:*",
     "picocolors": "^1.1.1"
   },
   "devDependencies": {
@@ -41,13 +42,17 @@
     "topicSeparator": ":",
     "plugins": [
       "@oclif/plugin-help",
-      "@oclif/plugin-plugins"
+      "@oclif/plugin-plugins",
+      "@buildmate/commands-core"
     ],
     "topics": {
       "auth": { "description": "Authentication and token management" },
       "auth:token": { "description": "Manage named API tokens" },
       "config": { "description": "Configuration management" },
-      "module": { "description": "Install and manage command modules" }
+      "module": { "description": "Install and manage command modules" },
+      "build": { "description": "Build project artifacts" },
+      "deploy": { "description": "Deploy project artifacts" },
+      "test": { "description": "Run tests" }
     },
     "hooks": {},
     "scope": "buildmate",
