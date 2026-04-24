@@ -26,6 +26,7 @@
     "@oclif/plugin-plugins": "^5",
     "@buildmate/shared": "workspace:*",
     "@buildmate/commands-core": "workspace:*",
+    "@buildmate/commands-frontend": "workspace:*",
     "picocolors": "^1.1.1"
   },
   "devDependencies": {
@@ -43,7 +44,8 @@
     "plugins": [
       "@oclif/plugin-help",
       "@oclif/plugin-plugins",
-      "@buildmate/commands-core"
+      "@buildmate/commands-core",
+      "@buildmate/commands-frontend"
     ],
     "topics": {
       "auth": { "description": "Authentication and token management" },
@@ -52,7 +54,9 @@
       "module": { "description": "Install and manage command modules" },
       "build": { "description": "Build project artifacts" },
       "deploy": { "description": "Deploy project artifacts" },
-      "test": { "description": "Run tests" }
+      "test": { "description": "Run tests" },
+      "fe": { "description": "Frontend department commands" },
+      "fe:lib": { "description": "Frontend component library commands" }
     },
     "hooks": {},
     "scope": "buildmate",

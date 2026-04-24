@@ -1,0 +1,14 @@
+{
+  "id": "@buildmate/commands-frontend",
+  "name": "Frontend Department Commands",
+  "department": "frontend",
+  "version": "0.1.0",
+  "description": "Frontend tooling commands",
+  "topics": ["fe", "fe:lib"],
+  "scripts": {
+    "builtin": ["scripts/*.sh"]
+  },
+  "dependencies": {
+    "shell": "bash"
+  }
+}

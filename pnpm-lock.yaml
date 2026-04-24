@@ -13,6 +13,9 @@ importers:
       '@buildmate/commands-core':
         specifier: workspace:*
         version: link:../commands-core
+      '@buildmate/commands-frontend':
+        specifier: workspace:*
+        version: link:../commands-frontend
       '@buildmate/shared':
         specifier: workspace:*
         version: link:../shared
