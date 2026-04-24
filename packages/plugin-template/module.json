@@ -1,0 +1,10 @@
+{
+  "id": "@buildmate/commands-PLACEHOLDER",
+  "name": "PLACEHOLDER Department Commands",
+  "department": "PLACEHOLDER",
+  "version": "0.1.0",
+  "description": "Commands for PLACEHOLDER department",
+  "topics": [],
+  "scripts": {},
+  "dependencies": {}
+}

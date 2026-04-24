@@ -1,0 +1,27 @@
+{
+  "name": "@buildmate/commands-PLACEHOLDER",
+  "version": "0.1.0",
+  "description": "PLACEHOLDER department commands for BuildAgent CLI",
+  "type": "module",
+  "main": "./dist/index.js",
+  "files": ["/dist", "/oclif.manifest.json"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "clean": "rimraf dist oclif.manifest.json"
+  },
+  "dependencies": {
+    "@oclif/core": "^4",
+    "@buildmate/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "rimraf": "^6.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.7.0"
+  },
+  "oclif": {
+    "commands": "./dist/commands",
+    "topics": {}
+  }
+}
