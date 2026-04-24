@@ -7,7 +7,7 @@
   "files": ["/dist", "/oclif.manifest.json"],
   "scripts": {
     "build": "tsup",
-    "test": "vitest run",
+    "test": "vitest run --passWithNoTests",
     "clean": "rimraf dist oclif.manifest.json"
   },
   "dependencies": {
