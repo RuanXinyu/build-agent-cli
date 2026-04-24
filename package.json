@@ -11,6 +11,9 @@
     "clean": "pnpm -r run clean"
   },
   "pnpm": {
-    "overrides": {}
+    "overrides": {},
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
   }
 }
