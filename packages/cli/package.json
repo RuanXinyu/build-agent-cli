@@ -1,0 +1,58 @@
+{
+  "name": "@buildmate/cli",
+  "version": "0.1.0",
+  "description": "BuildAgent CLI - Enterprise internal toolchain platform",
+  "type": "module",
+  "bin": {
+    "buildagentcli": "./bin/run.js",
+    "bac": "./bin/run.js"
+  },
+  "files": [
+    "/bin",
+    "/dist",
+    "/oclif.manifest.json"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "bin/dev.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rimraf dist oclif.manifest.json",
+    "manifest": "oclif manifest"
+  },
+  "dependencies": {
+    "@oclif/core": "^4",
+    "@oclif/plugin-help": "^6",
+    "@oclif/plugin-plugins": "^5",
+    "@buildmate/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@oclif/test": "^4",
+    "rimraf": "^6.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  },
+  "oclif": {
+    "bin": "buildagentcli",
+    "dirname": "buildagentcli",
+    "commands": "./dist/commands",
+    "topicSeparator": ":",
+    "plugins": [
+      "@oclif/plugin-help",
+      "@oclif/plugin-plugins"
+    ],
+    "topics": {
+      "auth": { "description": "Authentication and token management" },
+      "auth:token": { "description": "Manage named API tokens" },
+      "config": { "description": "Configuration management" },
+      "module": { "description": "Install and manage command modules" }
+    },
+    "hooks": {},
+    "scope": "buildmate",
+    "pluginPrefix": "commands"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
