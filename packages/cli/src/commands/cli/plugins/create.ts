@@ -4,9 +4,9 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { existsSync, mkdirSync } from 'node:fs'
 import { Prompt, Spinner } from '@buildmate/shared'
 
-export default class DevCreateModule extends Command {
+export default class PluginsCreate extends Command {
   static description = 'Scaffold a new command module from template'
-  static examples = ['<%= config.bin %> dev:create-module']
+  static examples = ['<%= config.bin %> cli:plugins:create']
 
   public async run(): Promise<void> {
     this.log('This wizard will help you create a new command module.\n')

@@ -77,9 +77,6 @@
       "cli:plugins": {
         "description": "Manage CLI plugins"
       },
-      "cli:dev": {
-        "description": "Development tools"
-      },
       "build": {
         "description": "Build project artifacts"
       },

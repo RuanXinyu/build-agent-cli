@@ -78,7 +78,7 @@ bac fe:scaffold my-app --template vue
 | | `test` | 运行测试 |
 | 前端 | `fe:scaffold` | 创建前端脚手架 |
 | | `fe:lint` | 前端代码检查 |
-| 开发 | `cli:dev:create-module` | 创建新命令模块 |
+| 开发 | `cli:plugins:create` | 创建新命令模块 |
 | 其他 | `update` | 更新 CLI 版本 |
 | | `help` | 查看帮助 |
 | | `autocomplete` | Shell 自动补全 |

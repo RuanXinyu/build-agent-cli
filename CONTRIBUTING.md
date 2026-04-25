@@ -56,8 +56,7 @@ build-agent-cli/
 │   │       │   └── cli/         # 内置命令（cli:* 前缀）
 │   │       │       ├── auth/    # 认证命令组（cli:auth:*）
 │   │       │       ├── config/  # 配置命令组（cli:config:*）
-│   │       │       ├── plugins/ # 插件管理命令组（cli:plugins:*）
-│   │       │       └── dev/     # 开发工具命令组（cli:dev:*）
+│   │       │       └── plugins/ # 插件管理命令组（cli:plugins:*）
 │   │       └── lib/             # 内部库（ConfigManager、AuthManager）
 │   │
 │   ├── commands-core/           # @buildmate/commands-core
@@ -115,7 +114,7 @@ build-agent-cli/
 ### 使用向导创建
 
 ```bash
-bac cli:dev:create-module
+bac cli:plugins:create
 ```
 
 向导会依次提示：模块名称、部门标识、显示名称、描述、命令前缀、是否包含脚本。

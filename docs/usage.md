@@ -380,12 +380,12 @@ bac fe:lint --fix
 
 ## 开发工具
 
-### cli:dev:create-module — 创建新命令模块
+### cli:plugins:create — 创建新命令模块
 
 交互式向导，从模板生成新的命令模块。
 
 ```bash
-bac cli:dev:create-module
+bac cli:plugins:create
 ```
 
 向导会依次提示：
