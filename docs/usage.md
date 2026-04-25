@@ -173,8 +173,7 @@ bac cli:config:set cache.enabled true
 
 | 插件 | 命令前缀 | 说明 |
 |------|----------|------|
-| `@buildmate/commands-core` | `build`, `deploy`, `test` | 核心构建/部署/测试命令 |
-| `@buildmate/commands-frontend` | `fe` | 前端部门命令 |
+| `@buildmate/commands-cloudbuild` | `cloudbuild` | CloudBuild 命令 |
 
 ### cli:plugins:install — 安装插件
 
@@ -251,100 +250,21 @@ bac update --version 1.0.0
 
 ---
 
-## 核心命令
+## CloudBuild 命令
 
-### build — 构建项目
+### cloudbuild:scaffold — 创建项目脚手架
 
-```bash
-# 开发构建
-bac build
-
-# 生产构建
-bac build --production
-
-# 构建 Docker 镜像
-bac build --docker
-
-# 详细输出
-bac build --verbose
-```
-
-**选项：**
-
-| 选项 | 说明 |
-|------|------|
-| `-p, --production` | 生产环境构建 |
-| `-d, --docker` | 构建 Docker 镜像 |
-| `-v, --verbose` | 显示详细输出 |
-
-### deploy — 部署项目
-
-```bash
-# 部署到 staging（默认）
-bac deploy
-
-# 部署到指定环境
-bac deploy --env production
-
-# 指定目标
-bac deploy k8s-cluster --env production
-
-# 预览（不实际执行）
-bac deploy --dry-run
-```
-
-**参数：**
-
-| 参数 | 必填 | 说明 |
-|------|------|------|
-| `target` | 否 | 部署目标 |
-
-**选项：**
-
-| 选项 | 说明 |
-|------|------|
-| `-e, --env` | 部署环境（默认 `staging`） |
-| `--dry-run` | 仅显示将要部署的内容，不实际执行 |
-| `-v, --verbose` | 显示详细输出 |
-
-### test — 运行测试
-
-```bash
-# 运行测试
-bac test
-
-# Watch 模式
-bac test --watch
-
-# 生成覆盖率报告
-bac test --coverage
-```
-
-**选项：**
-
-| 选项 | 说明 |
-|------|------|
-| `-w, --watch` | 监听模式运行测试 |
-| `-c, --coverage` | 生成覆盖率报告 |
-| `-v, --verbose` | 显示详细输出 |
-
----
-
-## 前端命令
-
-### fe:scaffold — 创建前端脚手架
-
-使用预置模板创建前端项目。
+使用预置模板创建项目。
 
 ```bash
 # 创建 React 项目（默认模板）
-bac fe:scaffold my-app
+bac cloudbuild:scaffold my-app
 
 # 创建 Vue 项目
-bac fe:scaffold my-app --template vue
+bac cloudbuild:scaffold my-app --template vue
 
 # 创建原生项目
-bac fe:scaffold my-app --template vanilla
+bac cloudbuild:scaffold my-app --template vanilla
 ```
 
 **参数：**
@@ -358,23 +278,6 @@ bac fe:scaffold my-app --template vanilla
 | 选项 | 说明 |
 |------|------|
 | `-t, --template` | 项目模板（`react` / `vue` / `vanilla`，默认 `react`） |
-
-### fe:lint — 前端代码检查
-
-```bash
-# 运行检查
-bac fe:lint
-
-# 自动修复
-bac fe:lint --fix
-```
-
-**选项：**
-
-| 选项 | 说明 |
-|------|------|
-| `--fix` | 自动修复问题 |
-| `-v, --verbose` | 显示详细输出 |
 
 ---
 
@@ -426,23 +329,12 @@ bac cli:auth:token:set gitlab <your-token> -d "GitLab Token"
 
 # 3. 配置 Registry（如果使用私有 Registry）
 bac cli:config:set registry https://npm.example.com
-
-# 4. 开始使用
-bac build
-bac deploy --env staging
 ```
 
-### 部署项目到生产环境
+### 创建 CloudBuild 项目
 
 ```bash
-bac build --production
-bac deploy --env production
-```
-
-### 创建前端项目
-
-```bash
-bac fe:scaffold my-app --template vue
+bac cloudbuild:scaffold my-app --template vue
 cd my-app
 ```
 

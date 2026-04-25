@@ -59,21 +59,12 @@ build-agent-cli/
 │   │       │       └── plugins/ # 插件管理命令组（cli:plugins:*）
 │   │       └── lib/             # 内部库（ConfigManager、AuthManager）
 │   │
-│   ├── commands-core/           # @buildmate/commands-core
+│   ├── commands-cloudbuild/     # @buildmate/commands-cloudbuild
 │   │   └── src/commands/
-│   │       ├── build.ts         # build 命令
-│   │       ├── deploy.ts        # deploy 命令
-│   │       └── test.ts          # test 命令
+│   │       └── cloudbuild/
+│   │           └── scaffold.ts  # cloudbuild:scaffold 命令
 │   │
-│   ├── commands-frontend/       # @buildmate/commands-frontend
-│   │   └── src/
-│   │       ├── commands/fe/
-│   │       │   ├── scaffold.ts  # fe:scaffold 命令
-│   │       │   └── lint.ts      # fe:lint 命令
-│   │       └── scripts/
-│   │           └── scaffold.sh  # 脚手架脚本
-│   │
-│   └── plugin-template/         # 脚手架模板
+│   └── commands-template/       # 脚手架模板
 │       └── src/commands/
 │           └── hello.ts         # 示例命令
 │
@@ -91,8 +82,7 @@ build-agent-cli/
 ```
 @buildmate/cli
   ├── @buildmate/shared
-  ├── @buildmate/commands-core ──→ @buildmate/shared
-  └── @buildmate/commands-frontend ──→ @buildmate/shared
+  └── @buildmate/commands-cloudbuild ──→ @buildmate/shared
 ```
 
 所有包都依赖 `@buildmate/shared`，不互相依赖。
@@ -103,9 +93,8 @@ build-agent-cli/
 |----|------|
 | `shared` | 公共类型、工具类（Logger、Spinner、Prompt、ScriptRunner） |
 | `cli` | CLI 入口，内置认证、配置、插件管理命令 |
-| `commands-core` | 核心公共命令（build、deploy、test） |
-| `commands-frontend` | 前端部门命令示例 |
-| `plugin-template` | 新模块的脚手架模板 |
+| `commands-cloudbuild` | CloudBuild 命令（cloudbuild:scaffold） |
+| `commands-template` | 新模块的脚手架模板 |
 
 ---
 
@@ -242,7 +231,7 @@ export default class MyCommand extends Command {
 |----------|------|
 | `src/commands/infra/deploy.ts` | `infra:deploy` |
 | `src/commands/infra/db/migrate.ts` | `infra:db:migrate` |
-| `src/commands/fe/lib/publish.ts` | `fe:lib:publish` |
+| `src/commands/fe/lib/publish.ts` | `cloudbuild:scaffold` |
 
 规则：
 - **topic** = 部门或功能域（如 `infra`、`fe`）
@@ -364,8 +353,8 @@ private getScriptPath(scriptName: string): string {
 pnpm build
 
 # 单包构建
-pnpm --filter @buildmate/commands-core build
 pnpm --filter @buildmate/shared build
+pnpm --filter @buildmate/commands-cloudbuild build
 
 # 清理构建产物
 pnpm clean
@@ -449,8 +438,7 @@ bac cli:plugins:link ./packages/commands-infra
 |------|------|
 | `shared` | `@buildmate/shared` |
 | `cli` | `@buildmate/cli` |
-| `commands-core` | `@buildmate/commands-core` |
-| `commands-frontend` | `@buildmate/commands-frontend` |
+| `commands-cloudbuild` | `@buildmate/commands-cloudbuild` |
 
 ### 示例
 

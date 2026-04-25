@@ -1,6 +1,6 @@
 # BuildAgentCLI
 
-企业内部工具链平台 — 统一管理构建、部署、测试等工具命令。
+企业内部工具链平台 — 统一管理 CloudBuild 等工具命令。
 
 ## 特性
 
@@ -46,14 +46,8 @@ bac cli:auth:token:set gitlab glpat-xxxxxxxxxx -d "GitLab Token"
 # 设置配置
 bac cli:config:set registry https://npm.example.com
 
-# 构建项目
-bac build
-
-# 部署到生产环境
-bac deploy --env production
-
-# 创建前端项目脚手架
-bac fe:scaffold my-app --template vue
+# 创建 CloudBuild 项目脚手架
+bac cloudbuild:scaffold my-app --template vue
 ```
 
 ## 命令概览
@@ -73,12 +67,8 @@ bac fe:scaffold my-app --template vue
 | | `cli:plugins:list` | 列出已安装插件 |
 | | `cli:plugins:link` | 链接本地插件 |
 | | `cli:plugins:update` | 更新所有插件 |
-| 核心 | `build` | 构建项目 |
-| | `deploy` | 部署项目 |
-| | `test` | 运行测试 |
-| 前端 | `fe:scaffold` | 创建前端脚手架 |
-| | `fe:lint` | 前端代码检查 |
-| 开发 | `cli:plugins:create` | 创建新命令模块 |
+| | `cli:plugins:create` | 创建新命令模块 |
+| CloudBuild | `cloudbuild:scaffold` | 创建 CloudBuild 项目脚手架 |
 | 其他 | `update` | 更新 CLI 版本 |
 | | `help` | 查看帮助 |
 | | `autocomplete` | Shell 自动补全 |
@@ -94,9 +84,8 @@ build-agent-cli/
 ├── packages/
 │   ├── shared/              # 共享库（Logger、Spinner、ScriptRunner 等）
 │   ├── cli/                 # CLI 入口（auth、config、cli:plugins 命令）
-│   ├── commands-core/       # 核心命令（build、deploy、test）
-│   ├── commands-frontend/   # 前端部门命令（fe:scaffold、fe:lint）
-│   └── plugin-template/     # 新模块脚手架模板
+│   ├── commands-cloudbuild/ # CloudBuild 命令（cloudbuild:scaffold）
+│   └── commands-template/   # 新模块脚手架模板
 ├── .github/workflows/       # CI/CD
 └── pnpm-workspace.yaml      # Monorepo 配置
 ```
