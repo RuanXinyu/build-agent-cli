@@ -68,17 +68,24 @@ bac fe:scaffold my-app --template vue
 | | `auth:token:remove` | 删除指定 Token |
 | 配置 | `config:get` | 获取配置值 |
 | | `config:set` | 设置配置值 |
-| 模块 | `module:list` | 列出已安装模块 |
-| | `module:install` | 安装命令模块 |
-| | `module:uninstall` | 卸载命令模块 |
+| CLI | `cli:plugins:install` | 安装插件 |
+| | `cli:plugins:uninstall` | 卸载插件 |
+| | `cli:plugins:list` | 列出已安装插件 |
+| | `cli:plugins:link` | 链接本地插件 |
+| | `cli:plugins:update` | 更新所有插件 |
 | 核心 | `build` | 构建项目 |
 | | `deploy` | 部署项目 |
 | | `test` | 运行测试 |
 | 前端 | `fe:scaffold` | 创建前端脚手架 |
 | | `fe:lint` | 前端代码检查 |
 | 开发 | `dev:create-module` | 创建新命令模块 |
-| 其他 | `update` | 更新 CLI 和模块 |
+| 其他 | `update` | 更新 CLI 版本 |
 | | `help` | 查看帮助 |
+| | `autocomplete` | Shell 自动补全 |
+| | `commands` | 列出所有命令 |
+| | `search` | 搜索命令 |
+| | `version` | 查看版本 |
+| | `which` | 显示命令来源 |
 
 ## 项目结构
 
@@ -86,7 +93,7 @@ bac fe:scaffold my-app --template vue
 build-agent-cli/
 ├── packages/
 │   ├── shared/              # 共享库（Logger、Spinner、ScriptRunner 等）
-│   ├── cli/                 # CLI 入口（auth、config、module 命令）
+│   ├── cli/                 # CLI 入口（auth、config、cli:plugins 命令）
 │   ├── commands-core/       # 核心命令（build、deploy、test）
 │   ├── commands-frontend/   # 前端部门命令（fe:scaffold、fe:lint）
 │   └── plugin-template/     # 新模块脚手架模板

@@ -163,48 +163,30 @@ bac config:set cache.enabled true
 
 ---
 
-## 模块管理
+## 插件管理
 
-模块是按部门或功能划分的命令插件。每个模块提供一组相关的命令。
+插件是按部门或功能划分的命令包。通过 cli:plugins:* 命令管理。
 
-### 内置模块
+### 内置插件
 
-以下模块随 CLI 一起安装，无需手动安装：
+以下插件随 CLI 一起安装，无需手动安装：
 
-| 模块 | 命令前缀 | 说明 |
+| 插件 | 命令前缀 | 说明 |
 |------|----------|------|
 | `@buildmate/commands-core` | `build`, `deploy`, `test` | 核心构建/部署/测试命令 |
 | `@buildmate/commands-frontend` | `fe` | 前端部门命令 |
 
-### 外部模块安装来源
-
-- **npm 包**：`bac module:install @buildmate/commands-infra`
-- **本地路径**：`bac module:install ./packages/commands-infra`
-- **Git URL**：`bac module:install git+https://github.com/org/commands-infra.git`
-
-### module:list — 列出已安装模块
-
-```bash
-bac module:list
-# Installed modules:
-#
-#   @buildmate/commands-core          v0.1.0  (builtin)
-#   @buildmate/commands-frontend      v0.1.0  (builtin)
-#
-# 2 module(s) installed
-```
-
-### module:install — 安装命令模块
+### cli:plugins:install — 安装插件
 
 ```bash
 # 从 npm 安装
-bac module:install @buildmate/commands-infra
+bac cli:plugins:install @buildmate/commands-infra
 
-# 从本地路径安装
-bac module:install ./packages/commands-infra
+# 从本地路径安装（自动使用 link 模式）
+bac cli:plugins:install ./packages/commands-infra
 
-# 开发模式（从源码加载，修改即时生效）
-bac module:install ./packages/commands-infra --dev
+# 开发模式（链接本地源码，修改即时生效）
+bac cli:plugins:install ./packages/commands-infra --dev
 ```
 
 **参数：**
@@ -217,19 +199,55 @@ bac module:install ./packages/commands-infra --dev
 
 | 选项 | 说明 |
 |------|------|
-| `-d, --dev` | 开发模式，从源码加载 |
+| `-d, --dev` | 开发模式，链接本地源码 |
 
-### module:uninstall — 卸载命令模块
+### cli:plugins:uninstall — 卸载插件
 
 ```bash
-bac module:uninstall @buildmate/commands-infra
+bac cli:plugins:uninstall @buildmate/commands-infra
 ```
 
-**参数：**
+### cli:plugins:list — 列出已安装插件
 
-| 参数 | 必填 | 说明 |
-|------|------|------|
-| `name` | 是 | 要卸载的模块名称 |
+```bash
+bac cli:plugins:list
+```
+
+### cli:plugins:link — 链接本地插件
+
+```bash
+bac cli:plugins:link ./packages/commands-infra
+```
+
+用于开发时链接本地插件目录，修改代码后无需重新安装。
+
+### cli:plugins:update — 更新所有插件
+
+```bash
+bac cli:plugins:update
+```
+
+### update — 更新 CLI 版本
+
+```bash
+# 更新到最新稳定版
+bac update
+
+# 查看可用版本
+bac update --available
+
+# 更新到指定版本
+bac update --version 1.0.0
+```
+
+**选项：**
+
+| 选项 | 说明 |
+|------|------|
+| `--available` | 查看可用版本 |
+| `--version <version>` | 安装指定版本 |
+| `--force` | 强制重新下载 |
+| `-i, --interactive` | 交互选择版本 |
 
 ---
 
@@ -428,14 +446,14 @@ bac fe:scaffold my-app --template vue
 cd my-app
 ```
 
-### 安装部门模块
+### 安装部门插件
 
 ```bash
 # 从 npm 安装
-bac module:install @buildmate/commands-infra
+bac cli:plugins:install @buildmate/commands-infra
 
 # 验证安装
-bac module:list
+bac cli:plugins:list
 
 # 使用新命令
 bac infra:hello

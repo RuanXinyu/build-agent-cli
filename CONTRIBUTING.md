@@ -45,7 +45,6 @@ build-agent-cli/
 │   │       ├── spinner.ts       # Spinner 进度指示
 │   │       ├── prompt.ts        # Prompt 交互输入
 │   │       ├── script-runner.ts # ScriptRunner 脚本执行
-│   │       ├── module-registry.ts # ModuleRegistry 模块注册
 │   │       └── __tests__/       # 测试文件
 │   │
 │   ├── cli/                     # @buildmate/cli
@@ -102,7 +101,7 @@ build-agent-cli/
 
 | 包 | 职责 |
 |----|------|
-| `shared` | 公共类型、工具类（Logger、Spinner、Prompt、ScriptRunner、ModuleRegistry） |
+| `shared` | 公共类型、工具类（Logger、Spinner、Prompt、ScriptRunner） |
 | `cli` | CLI 入口，内置认证、配置、模块管理命令 |
 | `commands-core` | 核心公共命令（build、deploy、test） |
 | `commands-frontend` | 前端部门命令示例 |
@@ -415,6 +414,9 @@ node packages/cli/bin/run.js infra:hello
 
 # 如果已全局链接
 bac infra:hello
+
+# 链接新开发的模块（开发模式）
+bac cli:plugins:link ./packages/commands-infra
 ```
 
 ---
