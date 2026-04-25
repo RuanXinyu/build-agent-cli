@@ -1,8 +1,0 @@
-{
-  "id": "@buildmate/commands-core",
-  "name": "Core Build Commands",
-  "department": "core",
-  "version": "0.1.0",
-  "description": "Public build/deploy/test commands",
-  "topics": ["build", "deploy", "test"]
-}
