@@ -33,7 +33,8 @@
     "@oclif/plugin-version": "^2.2.42",
     "@oclif/plugin-which": "^3.2.49",
     "@oclif/plugin-update": "^4",
-    "picocolors": "^1.1.1"
+    "picocolors": "^1.1.1",
+    "@buildmate/commands-tools": "workspace:*"
   },
   "devDependencies": {
     "@oclif/test": "^4",
@@ -57,23 +58,21 @@
       "@oclif/plugin-version",
       "@oclif/plugin-which",
       "@oclif/plugin-update",
-      "@buildmate/commands-cloudbuild"
+      "@buildmate/plugin-cloudbuild",
+      "@buildmate/plugin-tools"
     ],
     "topics": {
-      "cli": {
-        "description": "CLI management commands"
-      },
-      "cli:auth": {
+      "auth": {
         "description": "Authentication and token management"
       },
-      "cli:auth:token": {
+      "auth:token": {
         "description": "Manage named API tokens"
       },
-      "cli:config": {
+      "config": {
         "description": "Configuration management"
       },
-      "cli:plugins": {
-        "description": "Manage CLI plugins"
+      "tools": {
+        "description": "Tools commands"
       },
       "cloudbuild": {
         "description": "CloudBuild commands"

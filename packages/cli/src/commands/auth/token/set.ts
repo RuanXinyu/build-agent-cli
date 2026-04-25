@@ -1,6 +1,6 @@
 import { Command, Args, Flags } from '@oclif/core'
-import { AuthManager } from '../../../../lib/auth.js'
-import { ConfigManager } from '../../../../lib/config.js'
+import { AuthManager } from '../../../lib/auth.js'
+import { ConfigManager } from '../../../lib/config.js'
 
 export default class AuthTokenSet extends Command {
   static description = 'Set a named token'

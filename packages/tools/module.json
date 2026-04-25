@@ -1,0 +1,16 @@
+{
+  "id": "@buildmate/plugin-tools",
+  "name": "tools",
+  "department": "tools",
+  "version": "0.1.0",
+  "description": "Install or uninstall tools",
+  "topics": [
+    "tools"
+  ],
+  "scripts": {
+    "builtin": [
+      "scripts/*.sh"
+    ]
+  },
+  "dependencies": {}
+}

@@ -1,7 +1,7 @@
 import { Command } from '@oclif/core'
 import { Prompt } from '@buildmate/shared'
-import { AuthManager } from '../../../lib/auth.js'
-import { ConfigManager } from '../../../lib/config.js'
+import { AuthManager } from '../../lib/auth.js'
+import { ConfigManager } from '../../lib/config.js'
 
 export default class AuthLogin extends Command {
   static description = 'Login by configuring your access token'

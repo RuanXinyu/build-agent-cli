@@ -1,6 +1,6 @@
 import { Command } from '@oclif/core'
-import { AuthManager } from '../../../lib/auth.js'
-import { ConfigManager } from '../../../lib/config.js'
+import { AuthManager } from '../../lib/auth.js'
+import { ConfigManager } from '../../lib/config.js'
 
 export default class AuthStatus extends Command {
   static description = 'Show current authentication status'

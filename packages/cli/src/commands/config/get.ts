@@ -1,5 +1,5 @@
 import { Command, Args } from '@oclif/core'
-import { ConfigManager } from '../../../lib/config.js'
+import { ConfigManager } from '../../lib/config.js'
 
 export default class ConfigGet extends Command {
   static description = 'Get a configuration value'

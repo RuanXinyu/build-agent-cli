@@ -1,7 +1,7 @@
 import { Command } from '@oclif/core'
 import pc from 'picocolors'
-import { AuthManager } from '../../../../lib/auth.js'
-import { ConfigManager } from '../../../../lib/config.js'
+import { AuthManager } from '../../../lib/auth.js'
+import { ConfigManager } from '../../../lib/config.js'
 
 export default class AuthTokenList extends Command {
   static description = 'List all configured token names'

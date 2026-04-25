@@ -1,7 +1,7 @@
 {
-  "name": "@buildmate/commands-cloudbuild",
+  "name": "@buildmate/plugin-cloudbuild",
   "version": "0.1.0",
-  "description": "CloudBuild commands for BuildAgent CLI",
+  "description": "CloudBuild plugin for BuildAgent CLI",
   "type": "module",
   "main": "./dist/index.js",
   "files": ["/dist", "/oclif.manifest.json"],

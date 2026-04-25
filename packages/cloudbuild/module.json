@@ -1,0 +1,10 @@
+{
+  "id": "@buildmate/plugin-cloudbuild",
+  "name": "CloudBuild plugin",
+  "department": "cloudbuild",
+  "version": "0.1.0",
+  "description": "CloudBuild plugin for BuildAgent CLI",
+  "topics": ["cloudbuild"],
+  "scripts": {},
+  "dependencies": {}
+}
