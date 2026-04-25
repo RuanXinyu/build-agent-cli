@@ -23,7 +23,7 @@ pnpm build
 ### 验证
 
 ```bash
-# 运行全部测试（46 个）
+# 运行全部测试（39 个）
 pnpm test
 
 # 验证 CLI
@@ -52,11 +52,12 @@ build-agent-cli/
 │   │   │   ├── run.js           # 生产入口
 │   │   │   └── dev.js           # 开发入口
 │   │   └── src/
-│   │       ├── commands/        # 内置命令
-│   │       │   ├── auth/        # 认证命令组
-│   │       │   ├── config/      # 配置命令组
-│   │       │   ├── module/      # 模块管理命令组
-│   │       │   └── dev/         # 开发工具命令组
+│   │       ├── commands/
+│   │       │   └── cli/         # 内置命令（cli:* 前缀）
+│   │       │       ├── auth/    # 认证命令组（cli:auth:*）
+│   │       │       ├── config/  # 配置命令组（cli:config:*）
+│   │       │       ├── plugins/ # 插件管理命令组（cli:plugins:*）
+│   │       │       └── dev/     # 开发工具命令组（cli:dev:*）
 │   │       └── lib/             # 内部库（ConfigManager、AuthManager）
 │   │
 │   ├── commands-core/           # @buildmate/commands-core
@@ -102,7 +103,7 @@ build-agent-cli/
 | 包 | 职责 |
 |----|------|
 | `shared` | 公共类型、工具类（Logger、Spinner、Prompt、ScriptRunner） |
-| `cli` | CLI 入口，内置认证、配置、模块管理命令 |
+| `cli` | CLI 入口，内置认证、配置、插件管理命令 |
 | `commands-core` | 核心公共命令（build、deploy、test） |
 | `commands-frontend` | 前端部门命令示例 |
 | `plugin-template` | 新模块的脚手架模板 |
@@ -114,7 +115,7 @@ build-agent-cli/
 ### 使用向导创建
 
 ```bash
-bac dev:create-module
+bac cli:dev:create-module
 ```
 
 向导会依次提示：模块名称、部门标识、显示名称、描述、命令前缀、是否包含脚本。
@@ -407,13 +408,13 @@ describe('MyCommand', () => {
 
 ```bash
 # 使用开发入口（development 模式，自动加载未构建的命令）
-node packages/cli/bin/dev.js infra:hello
+node packages/cli/bin/dev.js cli:auth:status
 
 # 使用生产入口（需要先 build）
-node packages/cli/bin/run.js infra:hello
+node packages/cli/bin/run.js cli:auth:status
 
 # 如果已全局链接
-bac infra:hello
+bac cli:auth:status
 
 # 链接新开发的模块（开发模式）
 bac cli:plugins:link ./packages/commands-infra

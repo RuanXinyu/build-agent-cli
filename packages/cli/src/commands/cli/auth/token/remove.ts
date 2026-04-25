@@ -1,6 +1,6 @@
 import { Command, Args } from '@oclif/core'
-import { AuthManager } from '../../../lib/auth.js'
-import { ConfigManager } from '../../../lib/config.js'
+import { AuthManager } from '../../../../lib/auth.js'
+import { ConfigManager } from '../../../../lib/config.js'
 
 export default class AuthTokenRemove extends Command {
   static description = 'Remove a named token'

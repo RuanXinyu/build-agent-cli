@@ -10,46 +10,46 @@
 
 BuildAgentCLI 使用 Token 机制访问外部系统（如 GitLab、Kubernetes 等）。Token 使用 AES-256-GCM 加密存储，支持管理多个命名 Token。
 
-### auth:login — 交互式登录
+### cli:auth:login — 交互式登录
 
 交互式设置默认 Token，会提示输入 Token 值和描述。
 
 ```bash
-bac auth:login
+bac cli:auth:login
 # 输入 Token: ********
 # 描述（可选）: My GitLab Token
 # Token saved successfully.
 ```
 
-### auth:logout — 清除所有 Token
+### cli:auth:logout — 清除所有 Token
 
 移除所有已存储的 Token。
 
 ```bash
-bac auth:logout
+bac cli:auth:logout
 # All tokens removed.
 ```
 
-### auth:status — 查看认证状态
+### cli:auth:status — 查看认证状态
 
 显示当前已配置的所有 Token 名称和描述。
 
 ```bash
-bac auth:status
+bac cli:auth:status
 # Authenticated with the following tokens:
 #   default: My GitLab Token
 ```
 
-### auth:token:set — 设置命名 Token
+### cli:auth:token:set — 设置命名 Token
 
 设置一个指定名称的 Token，用于不同系统或环境的凭证管理。
 
 ```bash
 # 基本用法
-bac auth:token:set gitlab glpat-xxxxxxxxxx
+bac cli:auth:token:set gitlab glpat-xxxxxxxxxx
 
 # 带描述
-bac auth:token:set k8s my-k8s-token -d "Kubernetes access"
+bac cli:auth:token:set k8s my-k8s-token -d "Kubernetes access"
 ```
 
 **参数：**
@@ -65,21 +65,21 @@ bac auth:token:set k8s my-k8s-token -d "Kubernetes access"
 |------|------|
 | `-d, --description` | Token 描述 |
 
-### auth:token:list — 列出 Token 名称
+### cli:auth:token:list — 列出 Token 名称
 
 显示所有已配置的 Token 名称及描述。
 
 ```bash
-bac auth:token:list
+bac cli:auth:token:list
 # Configured tokens:
 #   gitlab — GitLab CI Token
 #   k8s — Kubernetes access
 ```
 
-### auth:token:remove — 删除指定 Token
+### cli:auth:token:remove — 删除指定 Token
 
 ```bash
-bac auth:token:remove gitlab
+bac cli:auth:token:remove gitlab
 # Token 'gitlab' removed.
 ```
 
@@ -107,21 +107,21 @@ bac auth:token:remove gitlab
 3. 全局配置（`~/.buildagentcli/config.json`）
 4. 默认值
 
-### config:get — 获取配置值
+### cli:config:get — 获取配置值
 
 支持点号路径访问嵌套配置。
 
 ```bash
 # 获取简单值
-bac config:get registry
+bac cli:config:get registry
 # https://npm.example.com
 
 # 获取嵌套值
-bac config:get cache.ttl
+bac cli:config:get cache.ttl
 # 3600
 
 # 获取不存在的值
-bac config:get nonexistent
+bac cli:config:get nonexistent
 # (not set)
 ```
 
@@ -131,19 +131,19 @@ bac config:get nonexistent
 |------|------|------|
 | `key` | 是 | 配置键名（支持 `cache.ttl` 等点号路径） |
 
-### config:set — 设置配置值
+### cli:config:set — 设置配置值
 
 自动解析布尔值（`true`/`false`）和数字。
 
 ```bash
 # 设置 Registry
-bac config:set registry https://npm.example.com
+bac cli:config:set registry https://npm.example.com
 
 # 设置缓存过期时间（数字）
-bac config:set cache.ttl 3600
+bac cli:config:set cache.ttl 3600
 
 # 设置布尔值
-bac config:set cache.enabled true
+bac cli:config:set cache.enabled true
 ```
 
 **参数：**
@@ -380,12 +380,12 @@ bac fe:lint --fix
 
 ## 开发工具
 
-### dev:create-module — 创建新命令模块
+### cli:dev:create-module — 创建新命令模块
 
 交互式向导，从模板生成新的命令模块。
 
 ```bash
-bac dev:create-module
+bac cli:dev:create-module
 ```
 
 向导会依次提示：
@@ -422,10 +422,10 @@ git clone <repo-url> && cd build-agent-cli
 pnpm install && pnpm build
 
 # 2. 设置认证
-bac auth:token:set gitlab <your-token> -d "GitLab Token"
+bac cli:auth:token:set gitlab <your-token> -d "GitLab Token"
 
 # 3. 配置 Registry（如果使用私有 Registry）
-bac config:set registry https://npm.example.com
+bac cli:config:set registry https://npm.example.com
 
 # 4. 开始使用
 bac build

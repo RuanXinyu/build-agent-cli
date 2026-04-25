@@ -41,10 +41,10 @@ bac help
 
 ```bash
 # 设置 Token（加密存储到 ~/.buildagentcli/config.json）
-bac auth:token:set gitlab glpat-xxxxxxxxxx -d "GitLab Token"
+bac cli:auth:token:set gitlab glpat-xxxxxxxxxx -d "GitLab Token"
 
 # 设置配置
-bac config:set registry https://npm.example.com
+bac cli:config:set registry https://npm.example.com
 
 # 构建项目
 bac build
@@ -60,14 +60,14 @@ bac fe:scaffold my-app --template vue
 
 | 分组 | 命令 | 说明 |
 |------|------|------|
-| 认证 | `auth:login` | 交互式登录 |
-| | `auth:logout` | 清除所有 Token |
-| | `auth:status` | 查看认证状态 |
-| | `auth:token:set` | 设置命名 Token |
-| | `auth:token:list` | 列出 Token 名称 |
-| | `auth:token:remove` | 删除指定 Token |
-| 配置 | `config:get` | 获取配置值 |
-| | `config:set` | 设置配置值 |
+| 认证 | `cli:auth:login` | 交互式登录 |
+| | `cli:auth:logout` | 清除所有 Token |
+| | `cli:auth:status` | 查看认证状态 |
+| | `cli:auth:token:set` | 设置命名 Token |
+| | `cli:auth:token:list` | 列出 Token 名称 |
+| | `cli:auth:token:remove` | 删除指定 Token |
+| 配置 | `cli:config:get` | 获取配置值 |
+| | `cli:config:set` | 设置配置值 |
 | CLI | `cli:plugins:install` | 安装插件 |
 | | `cli:plugins:uninstall` | 卸载插件 |
 | | `cli:plugins:list` | 列出已安装插件 |
@@ -78,7 +78,7 @@ bac fe:scaffold my-app --template vue
 | | `test` | 运行测试 |
 | 前端 | `fe:scaffold` | 创建前端脚手架 |
 | | `fe:lint` | 前端代码检查 |
-| 开发 | `dev:create-module` | 创建新命令模块 |
+| 开发 | `cli:dev:create-module` | 创建新命令模块 |
 | 其他 | `update` | 更新 CLI 版本 |
 | | `help` | 查看帮助 |
 | | `autocomplete` | Shell 自动补全 |

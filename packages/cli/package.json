@@ -62,14 +62,23 @@
       "@buildmate/commands-frontend"
     ],
     "topics": {
-      "auth": {
+      "cli": {
+        "description": "CLI management commands"
+      },
+      "cli:auth": {
         "description": "Authentication and token management"
       },
-      "auth:token": {
+      "cli:auth:token": {
         "description": "Manage named API tokens"
       },
-      "config": {
+      "cli:config": {
         "description": "Configuration management"
+      },
+      "cli:plugins": {
+        "description": "Manage CLI plugins"
+      },
+      "cli:dev": {
+        "description": "Development tools"
       },
       "build": {
         "description": "Build project artifacts"
@@ -85,15 +94,6 @@
       },
       "fe:lib": {
         "description": "Frontend component library commands"
-      },
-      "dev": {
-        "description": "Development tools"
-      },
-      "cli": {
-        "description": "CLI management commands"
-      },
-      "cli:plugins": {
-        "description": "Manage CLI plugins"
       }
     },
     "hooks": {},
