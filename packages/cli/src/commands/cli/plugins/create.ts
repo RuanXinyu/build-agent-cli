@@ -50,11 +50,11 @@ export default class PluginsCreate extends Command {
     })
 
     const packagesDir = resolve(process.cwd(), 'packages')
-    const templateDir = join(packagesDir, 'plugin-template')
+    const templateDir = join(packagesDir, 'commands-template')
     const targetDir = join(packagesDir, moduleName)
 
     if (!existsSync(templateDir)) {
-      this.error('Plugin template not found at packages/plugin-template/')
+      this.error('Template not found at packages/commands-template/')
       return
     }
 
