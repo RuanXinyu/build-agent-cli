@@ -17,40 +17,6 @@ export interface ScriptResult {
   stderr: string
 }
 
-// ===== 模块管理相关类型 =====
-
-export type ModuleSource = 'builtin' | 'npm' | 'local' | 'git'
-
-export interface ModuleMeta {
-  id: string
-  name: string
-  department: string
-  version: string
-  description: string
-  topics: string[]
-  scripts?: {
-    builtin?: string[]
-    remote?: string[]
-  }
-  dependencies?: {
-    python?: string
-    shell?: string
-  }
-}
-
-export interface ModuleRegistryEntry {
-  id: string
-  version: string
-  source: ModuleSource
-  installedAt: string
-  devMode?: boolean
-}
-
-export interface ModuleRegistry {
-  version: number
-  modules: ModuleRegistryEntry[]
-}
-
 // ===== 鉴权相关类型 =====
 
 export interface TokenEntry {

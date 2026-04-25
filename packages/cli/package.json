@@ -21,12 +21,19 @@
     "manifest": "oclif manifest"
   },
   "dependencies": {
-    "@oclif/core": "^4",
-    "@oclif/plugin-help": "^6",
-    "@oclif/plugin-plugins": "^5",
-    "@buildmate/shared": "workspace:*",
     "@buildmate/commands-core": "workspace:*",
     "@buildmate/commands-frontend": "workspace:*",
+    "@buildmate/shared": "workspace:*",
+    "@oclif/core": "^4",
+    "@oclif/plugin-autocomplete": "^3.2.45",
+    "@oclif/plugin-commands": "^4.1.47",
+    "@oclif/plugin-help": "^6",
+    "@oclif/plugin-not-found": "^3.2.80",
+    "@oclif/plugin-plugins": "^5",
+    "@oclif/plugin-search": "^1.2.44",
+    "@oclif/plugin-version": "^2.2.42",
+    "@oclif/plugin-which": "^3.2.49",
+    "@oclif/plugin-update": "^4",
     "picocolors": "^1.1.1"
   },
   "devDependencies": {
@@ -42,26 +49,64 @@
     "commands": "./dist/commands",
     "topicSeparator": ":",
     "plugins": [
-      "@oclif/plugin-help",
       "@oclif/plugin-plugins",
+      "@oclif/plugin-not-found",
+      "@oclif/plugin-autocomplete",
+      "@oclif/plugin-commands",
+      "@oclif/plugin-help",
+      "@oclif/plugin-search",
+      "@oclif/plugin-version",
+      "@oclif/plugin-which",
+      "@oclif/plugin-update",
       "@buildmate/commands-core",
       "@buildmate/commands-frontend"
     ],
     "topics": {
-      "auth": { "description": "Authentication and token management" },
-      "auth:token": { "description": "Manage named API tokens" },
-      "config": { "description": "Configuration management" },
-      "module": { "description": "Install and manage command modules" },
-      "build": { "description": "Build project artifacts" },
-      "deploy": { "description": "Deploy project artifacts" },
-      "test": { "description": "Run tests" },
-      "fe": { "description": "Frontend department commands" },
-      "fe:lib": { "description": "Frontend component library commands" },
-      "dev": { "description": "Development tools" }
+      "auth": {
+        "description": "Authentication and token management"
+      },
+      "auth:token": {
+        "description": "Manage named API tokens"
+      },
+      "config": {
+        "description": "Configuration management"
+      },
+      "build": {
+        "description": "Build project artifacts"
+      },
+      "deploy": {
+        "description": "Deploy project artifacts"
+      },
+      "test": {
+        "description": "Run tests"
+      },
+      "fe": {
+        "description": "Frontend department commands"
+      },
+      "fe:lib": {
+        "description": "Frontend component library commands"
+      },
+      "dev": {
+        "description": "Development tools"
+      },
+      "cli": {
+        "description": "CLI management commands"
+      },
+      "cli:plugins": {
+        "description": "Manage CLI plugins"
+      }
     },
     "hooks": {},
     "scope": "buildmate",
-    "pluginPrefix": "commands"
+    "pluginPrefix": "commands",
+    "update": {
+      "s3": {
+        "bucket": "buildagentcli-updates"
+      },
+      "autoupdate": {
+        "debounce": 7
+      }
+    }
   },
   "engines": {
     "node": ">=18.0.0"
