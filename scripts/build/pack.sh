@@ -4,7 +4,7 @@ set -euo pipefail
 # --- Configuration ---
 ROOT_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
 CLI_DIR="${ROOT_DIR}/packages/cli"
-TOOLS_SCRIPTS_DIR="${ROOT_DIR}/packages/tools/src/scripts"
+TOOLS_SCRIPTS_DIR="${ROOT_DIR}/packages/plugin-tools/src/scripts"
 OUTPUT_DIR="${ROOT_DIR}/dist"
 
 # --- Read version ---
@@ -51,7 +51,7 @@ info "Installing production dependencies..."
 cd "$CLI_STAGING"
 
 # Copy workspace packages into staging for local resolution
-WORKSPACE_PKGS=("shared" "cloudbuild" "tools")
+WORKSPACE_PKGS=("shared" "plugin-cloudbuild" "plugin-tools")
 for pkg in "${WORKSPACE_PKGS[@]}"; do
   pkg_dir="${ROOT_DIR}/packages/${pkg}"
   if [ -d "$pkg_dir" ]; then
@@ -69,7 +69,7 @@ const pkg = JSON.parse(fs.readFileSync('package.json', 'utf-8'));
 for (const dep of Object.keys(pkg.dependencies || {})) {
   if (pkg.dependencies[dep] === 'workspace:*') {
     const name = dep.replace('@buildmate/commands-', '').replace('@buildmate/', '');
-    const mapping = { cloudbuild: 'cloudbuild', tools: 'tools', shared: 'shared' };
+    const mapping = { cloudbuild: 'plugin-cloudbuild', tools: 'plugin-tools', shared: 'shared' };
     const dir = mapping[name] || name;
     pkg.dependencies[dep] = 'file:../_workspace/' + dir;
   }
