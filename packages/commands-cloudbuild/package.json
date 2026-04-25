@@ -1,7 +1,7 @@
 {
-  "name": "@buildmate/commands-frontend",
+  "name": "@buildmate/commands-cloudbuild",
   "version": "0.1.0",
-  "description": "Frontend department commands for BuildAgent CLI",
+  "description": "CloudBuild commands for BuildAgent CLI",
   "type": "module",
   "main": "./dist/index.js",
   "files": ["/dist", "/oclif.manifest.json"],
@@ -22,8 +22,7 @@
   "oclif": {
     "commands": "./dist/commands",
     "topics": {
-      "fe": { "description": "Frontend department commands" },
-      "fe:lib": { "description": "Frontend component library commands" }
+      "cloudbuild": { "description": "CloudBuild commands" }
     }
   }
 }

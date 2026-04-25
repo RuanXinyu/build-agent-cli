@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "*all*",
+      "Bash(git:*)",
+      "Bash(npm:*)",
+      "Bash(pnpm:*)",
+      "WebSearch",
+      "mcp__web-reader__webReader",
+      "Bash(node:*)",
+      "Bash(git commit:*)",
+      "Bash(npx:*)",
+      "Bash(npx tsup)",
+      "Bash(npx tsup:*)",
+      "Bash(test:*)",
+      "mcp__web-search-prime__web_search_prime",
+      "Bash(find:*)",
+      "Bash(for f in packages/cli/src/commands/cli/auth/login.ts packages/cli/src/commands/cli/auth/logout.ts packages/cli/src/commands/cli/auth/status.ts packages/cli/src/commands/cli/config/get.ts packages/cli/src/commands/cli/config/set.ts)",
+      "Bash(do sed -i \"s|from ''../../../../lib/|from ''../../../lib/|g\" \"$f\")",
+      "Bash(done)"
+    ]
+  }
+}

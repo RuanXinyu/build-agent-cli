@@ -21,8 +21,7 @@
     "manifest": "oclif manifest"
   },
   "dependencies": {
-    "@buildmate/commands-core": "workspace:*",
-    "@buildmate/commands-frontend": "workspace:*",
+    "@buildmate/commands-cloudbuild": "workspace:*",
     "@buildmate/shared": "workspace:*",
     "@oclif/core": "^4",
     "@oclif/plugin-autocomplete": "^3.2.45",
@@ -58,8 +57,7 @@
       "@oclif/plugin-version",
       "@oclif/plugin-which",
       "@oclif/plugin-update",
-      "@buildmate/commands-core",
-      "@buildmate/commands-frontend"
+      "@buildmate/commands-cloudbuild"
     ],
     "topics": {
       "cli": {
@@ -77,20 +75,8 @@
       "cli:plugins": {
         "description": "Manage CLI plugins"
       },
-      "build": {
-        "description": "Build project artifacts"
-      },
-      "deploy": {
-        "description": "Deploy project artifacts"
-      },
-      "test": {
-        "description": "Run tests"
-      },
-      "fe": {
-        "description": "Frontend department commands"
-      },
-      "fe:lib": {
-        "description": "Frontend component library commands"
+      "cloudbuild": {
+        "description": "CloudBuild commands"
       }
     },
     "hooks": {},
