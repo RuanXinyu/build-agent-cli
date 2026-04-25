@@ -53,20 +53,20 @@ build-agent-cli/
 │   │   │   └── dev.js           # 开发入口
 │   │   └── src/
 │   │       ├── commands/
-│   │       │   └── cli/         # 内置命令（cli:* 前缀）
-│   │       │       ├── auth/    # 认证命令组（cli:auth:*）
-│   │       │       ├── config/  # 配置命令组（cli:config:*）
-│   │       │       └── plugins/ # 插件管理命令组（cli:plugins:*）
+│   │       │   ├── auth/        # 认证命令组（auth:*）
+│   │       │   └── config/      # 配置命令组（config:*）
 │   │       └── lib/             # 内部库（ConfigManager、AuthManager）
 │   │
-│   ├── commands-cloudbuild/     # @buildmate/commands-cloudbuild
+│   ├── plugin-cloudbuild/       # @buildmate/plugin-cloudbuild
 │   │   └── src/commands/
 │   │       └── cloudbuild/
 │   │           └── scaffold.ts  # cloudbuild:scaffold 命令
 │   │
-│   └── commands-template/       # 脚手架模板
-│       └── src/commands/
-│           └── hello.ts         # 示例命令
+│   └── plugin-tools/            # @buildmate/plugin-tools
+│       ├── src/commands/
+│       │   └── tools/
+│       │       └── hello.ts     # tools:hello 命令
+│       └── src/scripts/         # 安装脚本（nodejs、git、python、buildagentcli）
 │
 ├── .github/workflows/
 │   ├── ci.yml                   # PR/push CI
@@ -82,7 +82,8 @@ build-agent-cli/
 ```
 @buildmate/cli
   ├── @buildmate/shared
-  └── @buildmate/commands-cloudbuild ──→ @buildmate/shared
+  ├── @buildmate/plugin-cloudbuild ──→ @buildmate/shared
+  └── @buildmate/plugin-tools ──→ @buildmate/shared
 ```
 
 所有包都依赖 `@buildmate/shared`，不互相依赖。
@@ -92,30 +93,21 @@ build-agent-cli/
 | 包 | 职责 |
 |----|------|
 | `shared` | 公共类型、工具类（Logger、Spinner、Prompt、ScriptRunner） |
-| `cli` | CLI 入口，内置认证、配置、插件管理命令 |
-| `commands-cloudbuild` | CloudBuild 命令（cloudbuild:scaffold） |
-| `commands-template` | 新模块的脚手架模板 |
+| `cli` | CLI 入口，内置认证、配置命令 |
+| `plugin-cloudbuild` | CloudBuild 命令（cloudbuild:scaffold） |
+| `plugin-tools` | 工具命令和环境安装脚本 |
 
 ---
 
 ## 创建新模块
 
-### 使用向导创建
+### 手动创建
 
-```bash
-bac cli:plugins:create
-```
-
-向导会依次提示：模块名称、部门标识、显示名称、描述、命令前缀、是否包含脚本。
-
-### 生成的文件
-
-向导执行后会在 `packages/` 下生成新目录，结构如下：
+在 `packages/` 下创建新目录，结构如下：
 
 ```
-packages/commands-<名称>/
+packages/plugin-<名称>/
 ├── package.json      # 包配置（含 oclif 命令发现配置）
-├── module.json       # 模块元数据
 ├── tsconfig.json     # TypeScript 配置
 ├── tsup.config.ts    # 构建配置
 └── src/
@@ -124,32 +116,47 @@ packages/commands-<名称>/
             └── hello.ts  # 示例命令
 ```
 
-**module.json 结构说明：**
+**package.json 关键配置：**
 
 ```json
 {
-  "id": "@buildmate/commands-<名称>",
-  "name": "<显示名称>",
-  "department": "<部门标识>",
+  "name": "@buildmate/plugin-<名称>",
   "version": "0.1.0",
-  "description": "<描述>",
-  "topics": ["<前缀>"],
-  "scripts": { "builtin": ["scripts/*.sh"] },
-  "dependencies": {}
+  "type": "module",
+  "dependencies": {
+    "@buildmate/shared": "workspace:*",
+    "@oclif/core": "^4"
+  },
+  "oclif": {
+    "commands": "./dist/commands",
+    "topicSeparator": ":",
+    "topics": {
+      "<前缀>": {
+        "description": "<模块描述>"
+      }
+    }
+  }
 }
 ```
 
-| 字段 | 说明 |
-|------|------|
-| `id` | npm 包名，必须以 `@buildmate/commands-` 开头 |
-| `department` | 部门标识，用于模块归类 |
-| `topics` | 命令前缀列表，对应 oclif topic |
-| `scripts.builtin` | 内置脚本文件匹配模式 |
-| `dependencies` | 外部运行时依赖（如 `shell: "bash"`） |
+创建完成后，在 `packages/cli/package.json` 中添加依赖：
+
+```json
+{
+  "dependencies": {
+    "@buildmate/plugin-<名称>": "workspace:*"
+  },
+  "oclif": {
+    "plugins": [
+      "@buildmate/plugin-<名称>"
+    ]
+  }
+}
+```
 
 ### 编写第一个命令
 
-向导生成的 `hello.ts` 是一个最简单的命令。以它为模板编写实际命令：
+手动创建的 `hello.ts` 是一个最简单的命令。以它为模板编写实际命令：
 
 ```typescript
 // src/commands/infra/deploy-env.ts
@@ -231,10 +238,10 @@ export default class MyCommand extends Command {
 |----------|------|
 | `src/commands/infra/deploy.ts` | `infra:deploy` |
 | `src/commands/infra/db/migrate.ts` | `infra:db:migrate` |
-| `src/commands/fe/lib/publish.ts` | `cloudbuild:scaffold` |
+| `src/commands/cloudbuild/scaffold.ts` | `cloudbuild:scaffold` |
 
 规则：
-- **topic** = 部门或功能域（如 `infra`、`fe`）
+- **topic** = 部门或功能域（如 `infra`、`cloudbuild`）
 - **subtopic** = 子分类，可选（如 `db`、`lib`）
 - **action** = 具体操作（如 `deploy`、`migrate`、`publish`）
 
@@ -328,8 +335,7 @@ const pyResult = await runner.run({
 当命令需要执行 Shell 或 Python 脚本时：
 
 1. **脚本位置**：放在 `src/scripts/` 目录下
-2. **在 module.json 中声明**：`"scripts": { "builtin": ["scripts/*.sh"] }`
-3. **在命令中通过 ScriptRunner 调用**
+2. **在命令中通过 ScriptRunner 调用**
 
 ```typescript
 import { join, dirname } from 'node:path'
@@ -354,7 +360,7 @@ pnpm build
 
 # 单包构建
 pnpm --filter @buildmate/shared build
-pnpm --filter @buildmate/commands-cloudbuild build
+pnpm --filter @buildmate/plugin-cloudbuild build
 
 # 清理构建产物
 pnpm clean
@@ -396,16 +402,16 @@ describe('MyCommand', () => {
 
 ```bash
 # 使用开发入口（development 模式，自动加载未构建的命令）
-node packages/cli/bin/dev.js cli:auth:status
+node packages/cli/bin/dev.js auth:status
 
 # 使用生产入口（需要先 build）
-node packages/cli/bin/run.js cli:auth:status
+node packages/cli/bin/run.js auth:status
 
 # 如果已全局链接
-bac cli:auth:status
+bac auth:status
 
 # 链接新开发的模块（开发模式）
-bac cli:plugins:link ./packages/commands-infra
+bac plugins:link ./packages/plugin-infra
 ```
 
 ---
@@ -438,12 +444,13 @@ bac cli:plugins:link ./packages/commands-infra
 |------|------|
 | `shared` | `@buildmate/shared` |
 | `cli` | `@buildmate/cli` |
-| `commands-cloudbuild` | `@buildmate/commands-cloudbuild` |
+| `plugin-cloudbuild` | `@buildmate/plugin-cloudbuild` |
+| `plugin-tools` | `@buildmate/plugin-tools` |
 
 ### 示例
 
 ```bash
-git commit -m "feat(commands-infra): add infra:deploy-env command"
+git commit -m "feat(plugin-infra): add infra:deploy-env command"
 git commit -m "fix(shared): handle timeout in ScriptRunner"
 git commit -m "docs: update usage manual"
 git commit -m "chore: upgrade dependencies"

@@ -68,7 +68,7 @@ const fs = require('fs');
 const pkg = JSON.parse(fs.readFileSync('package.json', 'utf-8'));
 for (const dep of Object.keys(pkg.dependencies || {})) {
   if (pkg.dependencies[dep] === 'workspace:*') {
-    const name = dep.replace('@buildmate/commands-', '').replace('@buildmate/', '');
+    const name = dep.replace('@buildmate/plugin-', '').replace('@buildmate/', '');
     const mapping = { cloudbuild: 'plugin-cloudbuild', tools: 'plugin-tools', shared: 'shared' };
     const dir = mapping[name] || name;
     pkg.dependencies[dep] = 'file:../_workspace/' + dir;

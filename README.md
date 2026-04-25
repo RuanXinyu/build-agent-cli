@@ -7,7 +7,6 @@
 - **多部门插件架构** — 按部门/团队划分命令模块，内置与 npm 插件并存
 - **Token 加密存储** — AES-256-GCM 加密，支持管理多个命名 Token
 - **Shell / Python 脚本集成** — 命令可直接调用 Shell 或 Python 脚本
-- **交互式脚手架** — 一条命令创建新的命令模块
 - **分层配置** — 全局配置 + 项目级配置，支持点号路径
 
 ## 前置要求
@@ -41,10 +40,10 @@ bac help
 
 ```bash
 # 设置 Token（加密存储到 ~/.buildagentcli/config.json）
-bac cli:auth:token:set gitlab glpat-xxxxxxxxxx -d "GitLab Token"
+bac auth:token:set gitlab glpat-xxxxxxxxxx -d "GitLab Token"
 
 # 设置配置
-bac cli:config:set registry https://npm.example.com
+bac config:set registry https://npm.example.com
 
 # 创建 CloudBuild 项目脚手架
 bac cloudbuild:scaffold my-app --template vue
@@ -54,20 +53,19 @@ bac cloudbuild:scaffold my-app --template vue
 
 | 分组 | 命令 | 说明 |
 |------|------|------|
-| 认证 | `cli:auth:login` | 交互式登录 |
-| | `cli:auth:logout` | 清除所有 Token |
-| | `cli:auth:status` | 查看认证状态 |
-| | `cli:auth:token:set` | 设置命名 Token |
-| | `cli:auth:token:list` | 列出 Token 名称 |
-| | `cli:auth:token:remove` | 删除指定 Token |
-| 配置 | `cli:config:get` | 获取配置值 |
-| | `cli:config:set` | 设置配置值 |
-| CLI | `cli:plugins:install` | 安装插件 |
-| | `cli:plugins:uninstall` | 卸载插件 |
-| | `cli:plugins:list` | 列出已安装插件 |
-| | `cli:plugins:link` | 链接本地插件 |
-| | `cli:plugins:update` | 更新所有插件 |
-| | `cli:plugins:create` | 创建新命令模块 |
+| 认证 | `auth:login` | 交互式登录 |
+| | `auth:logout` | 清除所有 Token |
+| | `auth:status` | 查看认证状态 |
+| | `auth:token:set` | 设置命名 Token |
+| | `auth:token:list` | 列出 Token 名称 |
+| | `auth:token:remove` | 删除指定 Token |
+| 配置 | `config:get` | 获取配置值 |
+| | `config:set` | 设置配置值 |
+| 插件 | `plugins:install` | 安装插件 |
+| | `plugins:uninstall` | 卸载插件 |
+| | `plugins:list` | 列出已安装插件 |
+| | `plugins:link` | 链接本地插件 |
+| | `plugins:update` | 更新所有插件 |
 | CloudBuild | `cloudbuild:scaffold` | 创建 CloudBuild 项目脚手架 |
 | 其他 | `update` | 更新 CLI 版本 |
 | | `help` | 查看帮助 |
@@ -82,12 +80,12 @@ bac cloudbuild:scaffold my-app --template vue
 ```
 build-agent-cli/
 ├── packages/
-│   ├── shared/              # 共享库（Logger、Spinner、ScriptRunner 等）
-│   ├── cli/                 # CLI 入口（auth、config、cli:plugins 命令）
-│   ├── commands-cloudbuild/ # CloudBuild 命令（cloudbuild:scaffold）
-│   └── commands-template/   # 新模块脚手架模板
-├── .github/workflows/       # CI/CD
-└── pnpm-workspace.yaml      # Monorepo 配置
+│   ├── shared/                # 共享库（Logger、Spinner、ScriptRunner 等）
+│   ├── cli/                   # CLI 入口（auth、config 命令）
+│   ├── plugin-cloudbuild/     # CloudBuild 命令（cloudbuild:*）
+│   └── plugin-tools/          # 工具命令和环境安装脚本
+├── .github/workflows/         # CI/CD
+└── pnpm-workspace.yaml        # Monorepo 配置
 ```
 
 ## 更多文档

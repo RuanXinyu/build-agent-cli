@@ -10,9 +10,12 @@ importers:
 
   packages/cli:
     dependencies:
-      '@buildmate/commands-cloudbuild':
+      '@buildmate/plugin-cloudbuild':
         specifier: workspace:*
-        version: link:../commands-cloudbuild
+        version: link:../plugin-cloudbuild
+      '@buildmate/plugin-tools':
+        specifier: workspace:*
+        version: link:../plugin-tools
       '@buildmate/shared':
         specifier: workspace:*
         version: link:../shared
@@ -66,7 +69,7 @@ importers:
         specifier: ^3.0.0
         version: 3.2.4(@types/node@25.6.0)
 
-  packages/commands-cloudbuild:
+  packages/plugin-cloudbuild:
     dependencies:
       '@buildmate/shared':
         specifier: workspace:*
@@ -85,7 +88,7 @@ importers:
         specifier: ^5.7.0
         version: 5.9.3
 
-  packages/commands-template:
+  packages/plugin-tools:
     dependencies:
       '@buildmate/shared':
         specifier: workspace:*

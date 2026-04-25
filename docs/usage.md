@@ -10,46 +10,46 @@
 
 BuildAgentCLI 使用 Token 机制访问外部系统（如 GitLab、Kubernetes 等）。Token 使用 AES-256-GCM 加密存储，支持管理多个命名 Token。
 
-### cli:auth:login — 交互式登录
+### auth:login — 交互式登录
 
 交互式设置默认 Token，会提示输入 Token 值和描述。
 
 ```bash
-bac cli:auth:login
+bac auth:login
 # 输入 Token: ********
 # 描述（可选）: My GitLab Token
 # Token saved successfully.
 ```
 
-### cli:auth:logout — 清除所有 Token
+### auth:logout — 清除所有 Token
 
 移除所有已存储的 Token。
 
 ```bash
-bac cli:auth:logout
+bac auth:logout
 # All tokens removed.
 ```
 
-### cli:auth:status — 查看认证状态
+### auth:status — 查看认证状态
 
 显示当前已配置的所有 Token 名称和描述。
 
 ```bash
-bac cli:auth:status
+bac auth:status
 # Authenticated with the following tokens:
 #   default: My GitLab Token
 ```
 
-### cli:auth:token:set — 设置命名 Token
+### auth:token:set — 设置命名 Token
 
 设置一个指定名称的 Token，用于不同系统或环境的凭证管理。
 
 ```bash
 # 基本用法
-bac cli:auth:token:set gitlab glpat-xxxxxxxxxx
+bac auth:token:set gitlab glpat-xxxxxxxxxx
 
 # 带描述
-bac cli:auth:token:set k8s my-k8s-token -d "Kubernetes access"
+bac auth:token:set k8s my-k8s-token -d "Kubernetes access"
 ```
 
 **参数：**
@@ -65,21 +65,21 @@ bac cli:auth:token:set k8s my-k8s-token -d "Kubernetes access"
 |------|------|
 | `-d, --description` | Token 描述 |
 
-### cli:auth:token:list — 列出 Token 名称
+### auth:token:list — 列出 Token 名称
 
 显示所有已配置的 Token 名称及描述。
 
 ```bash
-bac cli:auth:token:list
+bac auth:token:list
 # Configured tokens:
 #   gitlab — GitLab CI Token
 #   k8s — Kubernetes access
 ```
 
-### cli:auth:token:remove — 删除指定 Token
+### auth:token:remove — 删除指定 Token
 
 ```bash
-bac cli:auth:token:remove gitlab
+bac auth:token:remove gitlab
 # Token 'gitlab' removed.
 ```
 
@@ -107,21 +107,21 @@ bac cli:auth:token:remove gitlab
 3. 全局配置（`~/.buildagentcli/config.json`）
 4. 默认值
 
-### cli:config:get — 获取配置值
+### config:get — 获取配置值
 
 支持点号路径访问嵌套配置。
 
 ```bash
 # 获取简单值
-bac cli:config:get registry
+bac config:get registry
 # https://npm.example.com
 
 # 获取嵌套值
-bac cli:config:get cache.ttl
+bac config:get cache.ttl
 # 3600
 
 # 获取不存在的值
-bac cli:config:get nonexistent
+bac config:get nonexistent
 # (not set)
 ```
 
@@ -131,19 +131,19 @@ bac cli:config:get nonexistent
 |------|------|------|
 | `key` | 是 | 配置键名（支持 `cache.ttl` 等点号路径） |
 
-### cli:config:set — 设置配置值
+### config:set — 设置配置值
 
 自动解析布尔值（`true`/`false`）和数字。
 
 ```bash
 # 设置 Registry
-bac cli:config:set registry https://npm.example.com
+bac config:set registry https://npm.example.com
 
 # 设置缓存过期时间（数字）
-bac cli:config:set cache.ttl 3600
+bac config:set cache.ttl 3600
 
 # 设置布尔值
-bac cli:config:set cache.enabled true
+bac config:set cache.enabled true
 ```
 
 **参数：**
@@ -165,7 +165,7 @@ bac cli:config:set cache.enabled true
 
 ## 插件管理
 
-插件是按部门或功能划分的命令包。通过 cli:plugins:* 命令管理。
+插件是按部门或功能划分的命令包。通过 plugins:* 命令管理。
 
 ### 内置插件
 
@@ -173,19 +173,20 @@ bac cli:config:set cache.enabled true
 
 | 插件 | 命令前缀 | 说明 |
 |------|----------|------|
-| `@buildmate/commands-cloudbuild` | `cloudbuild` | CloudBuild 命令 |
+| `@buildmate/plugin-cloudbuild` | `cloudbuild` | CloudBuild 命令 |
+| `@buildmate/plugin-tools` | `tools` | 工具命令和环境安装脚本 |
 
-### cli:plugins:install — 安装插件
+### plugins:install — 安装插件
 
 ```bash
 # 从 npm 安装
-bac cli:plugins:install @buildmate/commands-infra
+bac plugins:install @buildmate/plugin-infra
 
 # 从本地路径安装（自动使用 link 模式）
-bac cli:plugins:install ./packages/commands-infra
+bac plugins:install ./packages/plugin-infra
 
 # 开发模式（链接本地源码，修改即时生效）
-bac cli:plugins:install ./packages/commands-infra --dev
+bac plugins:install ./packages/plugin-infra --dev
 ```
 
 **参数：**
@@ -200,30 +201,30 @@ bac cli:plugins:install ./packages/commands-infra --dev
 |------|------|
 | `-d, --dev` | 开发模式，链接本地源码 |
 
-### cli:plugins:uninstall — 卸载插件
+### plugins:uninstall — 卸载插件
 
 ```bash
-bac cli:plugins:uninstall @buildmate/commands-infra
+bac plugins:uninstall @buildmate/plugin-infra
 ```
 
-### cli:plugins:list — 列出已安装插件
+### plugins:list — 列出已安装插件
 
 ```bash
-bac cli:plugins:list
+bac plugins:list
 ```
 
-### cli:plugins:link — 链接本地插件
+### plugins:link — 链接本地插件
 
 ```bash
-bac cli:plugins:link ./packages/commands-infra
+bac plugins:link ./packages/plugin-infra
 ```
 
 用于开发时链接本地插件目录，修改代码后无需重新安装。
 
-### cli:plugins:update — 更新所有插件
+### plugins:update — 更新所有插件
 
 ```bash
-bac cli:plugins:update
+bac plugins:update
 ```
 
 ### update — 更新 CLI 版本
@@ -281,40 +282,6 @@ bac cloudbuild:scaffold my-app --template vanilla
 
 ---
 
-## 开发工具
-
-### cli:plugins:create — 创建新命令模块
-
-交互式向导，从模板生成新的命令模块。
-
-```bash
-bac cli:plugins:create
-```
-
-向导会依次提示：
-
-| 提示项 | 示例 | 说明 |
-|--------|------|------|
-| 模块名称 | `commands-infra` | 只允许小写字母、数字和连字符 |
-| 部门标识 | `infra` | 只允许小写字母和数字 |
-| 显示名称 | `Infrastructure Department` | 模块的人类可读名称 |
-| 模块描述 | `基础设施部门命令` | 模块功能描述 |
-| 命令前缀 | `infra` | 默认与部门标识相同 |
-| 包含脚本 | `y/n` | 是否需要 Shell/Python 脚本目录 |
-
-**生成后的下一步操作：**
-
-```bash
-cd packages/<模块名>
-# 编辑 src/commands/ 下的命令文件
-pnpm install
-pnpm build
-# 测试
-node packages/cli/bin/run.js <前缀>:hello
-```
-
----
-
 ## 常见场景
 
 ### 新人入职
@@ -325,10 +292,10 @@ git clone <repo-url> && cd build-agent-cli
 pnpm install && pnpm build
 
 # 2. 设置认证
-bac cli:auth:token:set gitlab <your-token> -d "GitLab Token"
+bac auth:token:set gitlab <your-token> -d "GitLab Token"
 
 # 3. 配置 Registry（如果使用私有 Registry）
-bac cli:config:set registry https://npm.example.com
+bac config:set registry https://npm.example.com
 ```
 
 ### 创建 CloudBuild 项目
@@ -342,10 +309,10 @@ cd my-app
 
 ```bash
 # 从 npm 安装
-bac cli:plugins:install @buildmate/commands-infra
+bac plugins:install @buildmate/plugin-infra
 
 # 验证安装
-bac cli:plugins:list
+bac plugins:list
 
 # 使用新命令
 bac infra:hello
