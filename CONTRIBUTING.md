@@ -41,7 +41,9 @@ build-agent-cli/
 │   │   └── src/
 │   │       ├── types.ts         # 公共类型定义
 │   │       ├── errors.ts        # 错误类型层级
-│   │       ├── logger.ts        # Logger 日志工具
+│   │       ├── base-command.ts  # BaseCommand 基类
+│   │       ├── config.ts        # ConfigManager 配置管理
+│   │       ├── auth.ts          # AuthManager 认证管理
 │   │       ├── spinner.ts       # Spinner 进度指示
 │   │       ├── prompt.ts        # Prompt 交互输入
 │   │       ├── script-runner.ts # ScriptRunner 脚本执行
@@ -52,10 +54,9 @@ build-agent-cli/
 │   │   │   ├── run.js           # 生产入口
 │   │   │   └── dev.js           # 开发入口
 │   │   └── src/
-│   │       ├── commands/
-│   │       │   ├── auth/        # 认证命令组（auth:*）
-│   │       │   └── config/      # 配置命令组（config:*）
-│   │       └── lib/             # 内部库（ConfigManager、AuthManager）
+│   │       └── commands/
+│   │           ├── auth/        # 认证命令组（auth:*）
+│   │           └── config/      # 配置命令组（config:*）
 │   │
 │   ├── plugin-cloudbuild/       # @buildmate/plugin-cloudbuild
 │   │   └── src/commands/
@@ -92,7 +93,7 @@ build-agent-cli/
 
 | 包 | 职责 |
 |----|------|
-| `shared` | 公共类型、工具类（Logger、Spinner、Prompt、ScriptRunner） |
+| `shared` | BaseCommand 基类、ConfigManager、AuthManager、工具类（Spinner、Prompt、ScriptRunner） |
 | `cli` | CLI 入口，内置认证、配置命令 |
 | `plugin-cloudbuild` | CloudBuild 命令（cloudbuild:scaffold） |
 | `plugin-tools` | 工具命令和环境安装脚本 |
@@ -160,10 +161,10 @@ packages/plugin-<名称>/
 
 ```typescript
 // src/commands/infra/deploy-env.ts
-import { Command, Flags } from '@oclif/core'
-import { Spinner } from '@buildmate/shared'
+import { Flags } from '@oclif/core'
+import { BaseCommand, Spinner } from '@buildmate/shared'
 
-export default class InfraDeployEnv extends Command {
+export default class InfraDeployEnv extends BaseCommand<typeof InfraDeployEnv> {
   static description = '部署环境到基础设施'
 
   static examples = [
@@ -199,9 +200,10 @@ export default class InfraDeployEnv extends Command {
 每个命令是一个继承 `Command` 的类，包含以下部分：
 
 ```typescript
-import { Command, Args, Flags } from '@oclif/core'
+import { Args, Flags } from '@oclif/core'
+import { BaseCommand } from '@buildmate/shared'
 
-export default class MyCommand extends Command {
+export default class MyCommand extends BaseCommand<typeof MyCommand> {
   // 命令描述（显示在帮助信息中）
   static description = '命令的简短描述'
 
@@ -248,19 +250,6 @@ export default class MyCommand extends Command {
 ### 使用共享库（@buildmate/shared）
 
 所有模块都可以使用共享库提供的工具：
-
-**Logger — 日志输出**
-
-```typescript
-import { Logger } from '@buildmate/shared'
-
-const logger = new Logger({ verbose: true })
-logger.info('普通信息')
-logger.success('操作成功')  // 绿色
-logger.warn('警告信息')     // 黄色
-logger.error('错误信息')    // 红色
-logger.debug('调试信息')    // 灰色（仅 verbose 模式显示）
-```
 
 **Spinner — 进度指示**
 
