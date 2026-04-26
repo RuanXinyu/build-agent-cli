@@ -1,7 +1,5 @@
 export * from './types.js'
 export * from './errors.js'
-export { Logger } from './logger.js'
-export type { LoggerOptions } from './logger.js'
 export { Spinner } from './spinner.js'
 export { Prompt } from './prompt.js'
 export { ScriptRunner } from './script-runner.js'
