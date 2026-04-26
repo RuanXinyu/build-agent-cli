@@ -112,6 +112,9 @@ importers:
       '@inquirer/prompts':
         specifier: ^7.0.0
         version: 7.10.1(@types/node@25.6.0)
+      '@oclif/core':
+        specifier: ^4
+        version: 4.10.5
       execa:
         specifier: ^9.0.0
         version: 9.6.1

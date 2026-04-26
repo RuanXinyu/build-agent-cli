@@ -1,6 +1,8 @@
 import { Command, Args, Flags } from '@oclif/core'
+import { join } from 'node:path'
+import { homedir } from 'node:os'
+import { ConfigManager } from '@buildmate/shared'
 import { AuthManager } from '../../../lib/auth.js'
-import { ConfigManager } from '../../../lib/config.js'
 
 export default class AuthTokenSet extends Command {
   static description = 'Set a named token'
@@ -20,7 +22,7 @@ export default class AuthTokenSet extends Command {
 
   public async run(): Promise<void> {
     const { args, flags } = await this.parse(AuthTokenSet)
-    const configManager = new ConfigManager()
+    const configManager = new ConfigManager(join(homedir(), '.buildagentcli'))
     const authManager = new AuthManager(configManager)
 
     await authManager.setToken(args.name, args.value, flags.description)

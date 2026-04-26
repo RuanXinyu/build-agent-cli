@@ -1,16 +1,13 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { mkdirSync } from 'node:fs'
 import { join } from 'node:path'
-import { homedir } from 'node:os'
-import type { GlobalConfig, ProjectConfig } from '@buildmate/shared'
+import type { GlobalConfig, ProjectConfig } from './types.js'
 
 export class ConfigManager {
   private configDir: string
 
-  constructor(baseDir?: string) {
-    this.configDir = baseDir
-      ? join(baseDir, '.buildagentcli')
-      : join(homedir(), '.buildagentcli')
+  constructor(configDir: string) {
+    this.configDir = configDir
     mkdirSync(this.configDir, { recursive: true })
   }
 

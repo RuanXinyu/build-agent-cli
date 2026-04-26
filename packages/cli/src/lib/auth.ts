@@ -1,7 +1,7 @@
 import { createCipheriv, createDecipheriv, randomBytes, scryptSync } from 'node:crypto'
 import { hostname } from 'node:os'
 import { AuthError, type TokenEntry, type AuthConfig } from '@buildmate/shared'
-import { ConfigManager } from './config.js'
+import { ConfigManager } from '@buildmate/shared'
 
 const ALGORITHM = 'aes-256-gcm'
 const KEY_LENGTH = 32

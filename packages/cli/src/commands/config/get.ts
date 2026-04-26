@@ -1,5 +1,7 @@
 import { Command, Args } from '@oclif/core'
-import { ConfigManager } from '../../lib/config.js'
+import { join } from 'node:path'
+import { homedir } from 'node:os'
+import { ConfigManager } from '@buildmate/shared'
 
 export default class ConfigGet extends Command {
   static description = 'Get a configuration value'
@@ -15,7 +17,7 @@ export default class ConfigGet extends Command {
 
   public async run(): Promise<void> {
     const { args } = await this.parse(ConfigGet)
-    const configManager = new ConfigManager()
+    const configManager = new ConfigManager(join(homedir(), '.buildagentcli'))
     const config = await configManager.readGlobalConfig()
 
     const value = args.key.split('.').reduce((obj: any, key: string) => obj?.[key], config)

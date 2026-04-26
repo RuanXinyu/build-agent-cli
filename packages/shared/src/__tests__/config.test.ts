@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { mkdirSync, rmSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { ConfigManager } from '../../lib/config.js'
+import { ConfigManager } from '../config.js'
 
 describe('ConfigManager', () => {
   let testDir: string
@@ -19,8 +19,7 @@ describe('ConfigManager', () => {
   })
 
   it('creates config directory on init', () => {
-    const configDir = join(testDir, '.buildagentcli')
-    expect(existsSync(configDir)).toBe(true)
+    expect(existsSync(testDir)).toBe(true)
   })
 
   it('reads empty config as empty object', async () => {

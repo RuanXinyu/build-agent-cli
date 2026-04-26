@@ -1,13 +1,15 @@
 import { Command } from '@oclif/core'
+import { join } from 'node:path'
+import { homedir } from 'node:os'
+import { ConfigManager } from '@buildmate/shared'
 import { AuthManager } from '../../lib/auth.js'
-import { ConfigManager } from '../../lib/config.js'
 
 export default class AuthStatus extends Command {
   static description = 'Show current authentication status'
   static examples = ['<%= config.bin %> auth:status']
 
   public async run(): Promise<void> {
-    const configManager = new ConfigManager()
+    const configManager = new ConfigManager(join(homedir(), '.buildagentcli'))
     const authManager = new AuthManager(configManager)
 
     const names = await authManager.listTokenNames()

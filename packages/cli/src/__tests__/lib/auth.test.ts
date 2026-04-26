@@ -3,7 +3,7 @@ import { mkdirSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { AuthManager } from '../../lib/auth.js'
-import { ConfigManager } from '../../lib/config.js'
+import { ConfigManager } from '@buildmate/shared'
 
 describe('AuthManager', () => {
   let testDir: string
