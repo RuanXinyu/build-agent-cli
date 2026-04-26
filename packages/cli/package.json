@@ -76,6 +76,9 @@
       },
       "cloudbuild": {
         "description": "CloudBuild commands"
+      },
+      "cloudbuild:cloud_agent_sandbox": {
+        "description": "Cloud Agent Sandbox management"
       }
     },
     "hooks": {},

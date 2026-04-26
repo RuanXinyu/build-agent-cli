@@ -22,7 +22,8 @@
   "oclif": {
     "commands": "./dist/commands",
     "topics": {
-      "cloudbuild": { "description": "CloudBuild commands" }
+      "cloudbuild": { "description": "CloudBuild commands" },
+      "cloudbuild:cloud_agent_sandbox": { "description": "Cloud Agent Sandbox management" }
     }
   }
 }
