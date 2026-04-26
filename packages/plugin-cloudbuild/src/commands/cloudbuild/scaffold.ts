@@ -1,8 +1,8 @@
-import { Command, Args, Flags } from '@oclif/core'
+import { Args, Flags } from '@oclif/core'
+import { BaseCommand, Spinner } from '@buildmate/shared'
 import { mkdirSync, writeFileSync } from 'node:fs'
-import { Spinner } from '@buildmate/shared'
 
-export default class CloudbuildScaffold extends Command {
+export default class CloudbuildScaffold extends BaseCommand<typeof CloudbuildScaffold> {
   static description = 'Create a new cloud build project scaffold'
   static examples = ['<%= config.bin %> cloudbuild:scaffold my-app', '<%= config.bin %> cloudbuild:scaffold my-app --template react']
   static args = {

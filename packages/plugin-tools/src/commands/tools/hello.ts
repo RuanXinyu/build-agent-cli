@@ -1,6 +1,6 @@
-import { Command } from '@oclif/core'
+import { BaseCommand } from '@buildmate/shared'
 
-export default class Hello extends Command {
+export default class Hello extends BaseCommand<typeof Hello> {
   static description = 'A sample command from this module'
   static examples = ['<%= config.bin %> tools:hello']
 
