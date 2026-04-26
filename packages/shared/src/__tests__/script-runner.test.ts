@@ -137,4 +137,25 @@ describe('ScriptRunner', () => {
       })
     ).rejects.toThrow(ScriptError)
   })
+
+  it('runs a js script with node', async () => {
+    vi.mocked(execa).mockResolvedValueOnce({
+      stdout: 'js output',
+      stderr: '',
+      exitCode: 0,
+    } as any)
+
+    const result = await runner.run({
+      type: 'js',
+      path: '/tmp/test.js',
+      args: ['--arg1'],
+    })
+    expect(result.exitCode).toBe(0)
+    expect(result.stdout).toBe('js output')
+    expect(execa).toHaveBeenCalledWith(
+      'node',
+      ['/tmp/test.js', '--arg1'],
+      expect.any(Object)
+    )
+  })
 })

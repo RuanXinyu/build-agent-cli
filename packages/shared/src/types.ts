@@ -1,6 +1,6 @@
 // ===== 脚本执行相关类型 =====
 
-export type ScriptType = 'node' | 'shell' | 'python'
+export type ScriptType = 'node' | 'shell' | 'python' | 'js'
 
 export interface ScriptOptions {
   type: ScriptType

@@ -5,13 +5,14 @@ import type { ScriptOptions, ScriptResult } from './types.js'
 const INTERPRETERS: Record<string, string> = {
   shell: 'bash',
   python: 'python3',
+  js: 'node',
 }
 
 export class ScriptRunner {
   async run(options: ScriptOptions): Promise<ScriptResult> {
     const { type, path, args = [], env, cwd, timeout } = options
 
-    const command = type === 'node' ? 'node' : INTERPRETERS[type]
+    const command = (type === 'node' || type === 'js') ? 'node' : INTERPRETERS[type]
     const commandArgs = [path, ...args]
 
     try {
