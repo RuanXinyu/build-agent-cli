@@ -1,8 +1,7 @@
 import { Command, Args } from '@oclif/core'
 import { join } from 'node:path'
 import { homedir } from 'node:os'
-import { ConfigManager } from '@buildmate/shared'
-import { AuthManager } from '../../../lib/auth.js'
+import { AuthManager, ConfigManager } from '@buildmate/shared'
 
 export default class AuthTokenRemove extends Command {
   static description = 'Remove a named token'

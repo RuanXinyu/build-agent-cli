@@ -2,8 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import { mkdirSync, rmSync } from 'node:fs'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
-import { AuthManager } from '../../lib/auth.js'
-import { ConfigManager } from '@buildmate/shared'
+import { AuthManager, ConfigManager, AuthError } from '../index.js'
 
 describe('AuthManager', () => {
   let testDir: string
@@ -28,7 +27,6 @@ describe('AuthManager', () => {
   })
 
   it('throws AuthError when token not found', async () => {
-    const { AuthError } = await import('@buildmate/shared')
     await expect(authManager.getToken('nonexistent')).rejects.toThrow(AuthError)
   })
 
@@ -45,7 +43,6 @@ describe('AuthManager', () => {
     await authManager.setToken('default', 'my-token', 'Test')
     await authManager.removeToken('default')
 
-    const { AuthError } = await import('@buildmate/shared')
     await expect(authManager.getToken('default')).rejects.toThrow(AuthError)
   })
 

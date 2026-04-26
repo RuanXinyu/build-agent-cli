@@ -15,7 +15,7 @@
   "scripts": {
     "build": "tsup",
     "dev": "bin/dev.js",
-    "test": "vitest run",
+    "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
     "clean": "rimraf dist oclif.manifest.json",
     "manifest": "oclif manifest"
