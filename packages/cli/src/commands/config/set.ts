@@ -1,9 +1,7 @@
-import { Command, Args } from '@oclif/core'
-import { join } from 'node:path'
-import { homedir } from 'node:os'
-import { ConfigManager } from '@buildmate/shared'
+import { Args } from '@oclif/core'
+import { BaseCommand } from '@buildmate/shared'
 
-export default class ConfigSet extends Command {
+export default class ConfigSet extends BaseCommand<typeof ConfigSet> {
   static description = 'Set a configuration value'
 
   static examples = [
@@ -18,8 +16,7 @@ export default class ConfigSet extends Command {
 
   public async run(): Promise<void> {
     const { args } = await this.parse(ConfigSet)
-    const configManager = new ConfigManager(join(homedir(), '.buildagentcli'))
-    const config = await configManager.readGlobalConfig()
+    const config = await this.configManager.readGlobalConfig()
 
     const keys = args.key.split('.')
     let target: any = config
@@ -37,7 +34,7 @@ export default class ConfigSet extends Command {
     else if (!isNaN(Number(value)) && value !== '') value = Number(value)
 
     target[keys[keys.length - 1]] = value
-    await configManager.writeGlobalConfig(config)
+    await this.configManager.writeGlobalConfig(config)
     this.log(`Set ${args.key} = ${JSON.stringify(value)}`)
   }
 }

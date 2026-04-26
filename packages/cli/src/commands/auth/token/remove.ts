@@ -1,9 +1,7 @@
-import { Command, Args } from '@oclif/core'
-import { join } from 'node:path'
-import { homedir } from 'node:os'
-import { AuthManager, ConfigManager } from '@buildmate/shared'
+import { Args } from '@oclif/core'
+import { BaseCommand } from '@buildmate/shared'
 
-export default class AuthTokenRemove extends Command {
+export default class AuthTokenRemove extends BaseCommand<typeof AuthTokenRemove> {
   static description = 'Remove a named token'
   static examples = ['<%= config.bin %> auth:token:remove gitlab']
 
@@ -13,10 +11,7 @@ export default class AuthTokenRemove extends Command {
 
   public async run(): Promise<void> {
     const { args } = await this.parse(AuthTokenRemove)
-    const configManager = new ConfigManager(join(homedir(), '.buildagentcli'))
-    const authManager = new AuthManager(configManager)
-
-    await authManager.removeToken(args.name)
+    await this.authManager.removeToken(args.name)
     this.log(`Token '${args.name}' removed.`)
   }
 }
