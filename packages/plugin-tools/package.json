@@ -22,6 +22,10 @@
   },
   "oclif": {
     "commands": "./dist/commands",
-    "topics": {}
+    "topics": {
+      "tools": {
+        "description": "Install development tools"
+      }
+    }
   }
 }

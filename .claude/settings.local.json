@@ -17,7 +17,11 @@
       "Bash(find:*)",
       "Bash(for f in packages/cli/src/commands/cli/auth/login.ts packages/cli/src/commands/cli/auth/logout.ts packages/cli/src/commands/cli/auth/status.ts packages/cli/src/commands/cli/config/get.ts packages/cli/src/commands/cli/config/set.ts)",
       "Bash(do sed -i \"s|from ''../../../../lib/|from ''../../../lib/|g\" \"$f\")",
-      "Bash(done)"
+      "Bash(done)",
+      "Bash(bash:*)",
+      "Bash(ls:*)",
+      "Bash(python3:*)",
+      "Bash(chmod:*)"
     ]
   }
 }
